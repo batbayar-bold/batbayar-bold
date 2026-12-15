@@ -1,8 +1,9 @@
 # Batbayar Bold
 
-Softwareentwickler aus Koblenz, seit acht Jahren im Web. Schwerpunkt E-Commerce
-und Buchungssysteme: PHP und Symfony im Backend, TypeScript mit React und Vue
-im Frontend.
+Freiberuflicher Entwickler aus Koblenz. Schwerpunkt: Schnittstellen zwischen
+Shopware oder Shopify und ERP-Systemen, damit jede Bestellung genau einmal
+ankommt. Seit acht Jahren im Web, mit PHP und Symfony im Backend und
+TypeScript im Frontend.
 
 Am liebsten arbeite ich an gewachsenen Systemen, die weiterlaufen müssen,
 während man sie umbaut. Die Buchungsstrecke für Kreuzfahrten, die ich bei
@@ -24,6 +25,7 @@ Twig · MySQL · PostgreSQL · Docker · CI/CD · AWS · Shopify
 B.Sc. Angewandte Statistik · B.Sc. Digitale Medien (Hochschule Fulda) ·
 AWS Certified Cloud Practitioner
 
-Ich suche aktuell eine Festanstellung in Deutschland.
+Einstieg zum Festpreis: Bestell-Abgleich Shop↔ERP oder Schnittstellen-Inventur.
+Details auf [batbayarbold.com](https://batbayarbold.com/#leistungen).
 
 [batbayarbold.com](https://batbayarbold.com) · [LinkedIn](https://linkedin.com/in/batbayar-bold) · bold.bb@gmail.com
