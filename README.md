@@ -25,7 +25,7 @@ Twig · MySQL · PostgreSQL · Docker · CI/CD · AWS · Shopify
 B.Sc. Angewandte Statistik · B.Sc. Digitale Medien (Hochschule Fulda) ·
 AWS Certified Cloud Practitioner
 
-Einstieg zum Festpreis: Webhook-Reliability-Check oder Schnittstellen-Inventur.
+Einstieg zum Festpreis: Bestell-Abgleich Shop↔ERP oder Schnittstellen-Inventur.
 Details auf [batbayarbold.com](https://batbayarbold.com/#leistungen).
 
 [batbayarbold.com](https://batbayarbold.com) · [LinkedIn](https://linkedin.com/in/batbayar-bold) · bold.bb@gmail.com
