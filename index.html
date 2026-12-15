@@ -3,18 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Batbayar Bold – Softwareentwickler, E-Commerce und Web-Systeme</title>
-    <meta name="description" content="Softwareentwickler aus Koblenz mit acht Jahren Erfahrung. E-Commerce und Buchungssysteme, PHP/Symfony, TypeScript, React und Vue.">
-    <meta property="og:title" content="Batbayar Bold – Softwareentwickler">
-    <meta property="og:description" content="Acht Jahre E-Commerce und Buchungssysteme. Die Buchungsstrecke, die ich bei pepXpress neu gebaut habe, machte danach 25 % mehr Conversion.">
+    <title>Batbayar Bold – Shop- und ERP-Schnittstellen für Shopware und Shopify</title>
+    <meta name="description" content="Freiberuflicher Entwickler aus Koblenz: Ich prüfe und baue Schnittstellen zwischen Shopware oder Shopify und Ihrem ERP, damit jede Bestellung genau einmal ankommt. Einstieg zum Festpreis.">
+    <meta property="og:title" content="Kein Auftrag geht verloren – Shop↔ERP-Schnittstellen">
+    <meta property="og:description" content="Webhook-Reliability-Check und Schnittstellen-Inventur zum Festpreis. Shopware zuerst, Shopify ebenso.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://batbayarbold.com/">
 
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/fonts.css" rel="stylesheet">
     <style>
         :root {
             --ink: #1c2126;
@@ -113,6 +110,69 @@
         .btn-outline-secondary:hover { background: var(--deep); border-color: var(--deep); }
 
         footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); font-size: 0.88rem; }
+    
+        .hero .eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+        .hero h1 { max-width: 22ch; }
+        .hero .cta { margin-top: 2rem; }
+
+        .problem li { margin-bottom: 0.6rem; max-width: 68ch; }
+
+        .package {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-top: 3px solid var(--deep);
+            border-radius: 2px;
+            padding: 1.75rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .package .for {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+        }
+        .package .price {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--deep);
+            letter-spacing: -0.02em;
+            margin: 0.75rem 0 0.15rem;
+        }
+        .package .price-note { color: var(--muted); font-size: 0.88rem; margin-bottom: 1rem; }
+        .package ul { padding-left: 1.1rem; margin-bottom: 1rem; }
+        .package li { margin-bottom: 0.35rem; color: #2f3841; }
+        .package .not { font-size: 0.92rem; color: var(--muted); margin-top: auto; }
+        .package h4 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin: 0.75rem 0 0.4rem;
+        }
+        .followup { border-left: 2px solid var(--accent); padding-left: 1.1rem; margin-top: 2.5rem; }
+
+        .steps { counter-reset: step; list-style: none; padding: 0; }
+        .steps li { counter-increment: step; position: relative; padding-left: 2.6rem; margin-bottom: 1.1rem; max-width: 68ch; }
+        .steps li::before {
+            content: counter(step);
+            position: absolute; left: 0; top: 0.05rem;
+            width: 1.8rem; height: 1.8rem;
+            border: 1px solid var(--accent); border-radius: 50%;
+            font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem;
+            color: var(--accent);
+            display: flex; align-items: center; justify-content: center;
+        }
+        footer a { color: var(--muted); }
     </style>
 </head>
 <body>
@@ -125,8 +185,9 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="#arbeitsweise">Arbeitsweise</a></li>
-                <li class="nav-item"><a class="nav-link" href="#arbeit">Arbeit</a></li>
+                <li class="nav-item"><a class="nav-link" href="#leistungen">Leistungen</a></li>
+                <li class="nav-item"><a class="nav-link" href="#ablauf">Ablauf</a></li>
+                <li class="nav-item"><a class="nav-link" href="#arbeit">Referenzen</a></li>
                 <li class="nav-item"><a class="nav-link" href="#kontakt">Kontakt</a></li>
             </ul>
         </div>
@@ -135,16 +196,127 @@
 
 <header class="hero">
     <div class="container">
-        <h1>Batbayar Bold</h1>
-        <p class="lead">Ich baue und modernisiere Web-Systeme, mit denen Menschen Geld ausgeben. Seit acht Jahren, meistens in gewachsenem Code.</p>
-        <span class="status">Suche aktuell eine Festanstellung in Deutschland</span>
+        <p class="eyebrow">Batbayar Bold · Shop-ERP-Integration · Shopware und Shopify</p>
+        <h1>Kein Auftrag geht verloren zwischen Shop und ERP.</h1>
+        <p class="lead">Ich prüfe und baue die Schnittstellen zwischen Ihrem Shopware- oder Shopify-Shop und Ihrer Warenwirtschaft, damit jede Bestellung genau einmal ankommt. Der Einstieg ist read-only und hat einen festen Preis.</p>
+        <div class="cta d-flex flex-wrap gap-2">
+            <!-- TODO: durch Terminlink ersetzen (z. B. Cal.com), sobald eingerichtet -->
+            <a href="mailto:bold.bb@gmail.com?subject=Erstgespr%C3%A4ch%20Shop%E2%86%94ERP" class="btn btn-primary">30-Minuten-Gespräch anfragen</a>
+            <a href="#leistungen" class="btn btn-outline-secondary">Leistungen ansehen</a>
+        </div>
+        <span class="status">Freiberuflich · Koblenz · remote in DACH</span>
     </div>
 </header>
 
 <section class="section">
     <div class="container">
-        <h2>Kurz</h2>
-        <div class="row g-4 mb-5">
+        <h2>Das Problem</h2>
+        <ul class="problem">
+            <li>Ein Shop meldet neue Bestellungen per Webhook. Antwortet das ERP zu langsam oder ist es kurz weg, wird die Meldung wiederholt oder verworfen.</li>
+            <li>Das Ergebnis sind fehlende Aufträge, doppelte Aufträge oder Bestände, die nicht mehr stimmen.</li>
+            <li>Meist merkt man es erst, wenn ein Kunde anruft und fragt, wo seine Lieferung bleibt.</li>
+        </ul>
+        <p class="mt-3">Die meisten Shops wissen nicht, wie oft das passiert. Deshalb fange ich nicht mit einem Umbau an, sondern mit einer Zahl.</p>
+    </div>
+</section>
+
+<section id="leistungen" class="section bg-ground">
+    <div class="container">
+        <h2>Leistungen</h2>
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="package">
+                    <div class="for">Für Shops mit bestehender Anbindung</div>
+                    <h3>Webhook-Reliability-Check</h3>
+                    <p class="text-secondary mb-0">Zwei Wochen lang schreibe ich parallel mit, welche Bestell-Events Ihr Shop verschickt, und gleiche sie mit den Aufträgen in Ihrem ERP ab.</p>
+                    <div class="price">1.490 €</div>
+                    <div class="price-note">Festpreis, netto · Ergebnis nach ca. 3 Wochen</div>
+                    <h4>Sie bekommen</h4>
+                    <ul>
+                        <li>einen Report: verlorene, doppelte und verspätete Bestellungen, mit Anzahl und Beispielen</li>
+                        <li>die wahrscheinliche Ursache je Fehlerart</li>
+                        <li>eine klare Empfehlung: nichts tun, kleiner Fix oder Umbau</li>
+                        <li>ein 45-Minuten-Gespräch zum Report</li>
+                    </ul>
+                    <p class="not">Read-only: Ich ändere nichts an Shop oder ERP. Es kommt nur ein zusätzlicher, mitschreibender Empfänger dazu, den wir danach wieder entfernen.</p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="package">
+                    <div class="for">Für Shops vor Migration oder ERP-Wechsel</div>
+                    <h3>Schnittstellen-Inventur</h3>
+                    <p class="text-secondary mb-0">Ich erfasse alle Datenflüsse zwischen Shop, ERP, Zahlungsanbietern und Versand, bevor sie bei einer Migration (z. B. Shopware 5 auf 6) unbemerkt brechen.</p>
+                    <div class="price">1.900 €</div>
+                    <div class="price-note">Festpreis, netto · bis zu 3 Arbeitstage</div>
+                    <h4>Sie bekommen</h4>
+                    <ul>
+                        <li>eine Karte aller Schnittstellen: Richtung, Format, Takt, Verantwortliche</li>
+                        <li>eine Risikoliste, sortiert nach Auswirkung auf Umsatz und Betrieb</li>
+                        <li>eine empfohlene Reihenfolge für Umbau oder Migration</li>
+                        <li>ein 45-Minuten-Gespräch zu den Ergebnissen</li>
+                    </ul>
+                    <p class="not">Read-only: Ich lese Konfiguration, Code und Logs, ändere aber nichts.</p>
+                </div>
+            </div>
+        </div>
+        <div class="followup">
+            <h3>Danach, wenn nötig: der Umbau</h3>
+            <p class="mb-0 text-secondary">Zeigt der Report Verluste, baue ich eine robuste Anbindung: Bestellungen landen zuerst in einer dauerhaften Warteschlange, werden bei Fehlern automatisch wiederholt, nie doppelt verarbeitet und lassen sich gezielt nachspielen. Angebot nach Aufwand, auf Basis des Reports.</p>
+        </div>
+    </div>
+</section>
+
+<section id="ablauf" class="section">
+    <div class="container">
+        <h2>Ablauf</h2>
+        <ol class="steps">
+            <li><strong>30-Minuten-Gespräch, kostenlos.</strong> Was läuft heute zwischen Shop und ERP, was ist schon schiefgegangen, steht eine Migration an?</li>
+            <li><strong>Festpreis-Angebot.</strong> Sie bekommen innerhalb von zwei Werktagen ein Angebot mit Umfang, Termin und Preis.</li>
+            <li><strong>Report und Empfehlung.</strong> Sie entscheiden danach selbst, ob und mit wem Sie weitermachen.</li>
+        </ol>
+    </div>
+</section>
+
+<section id="arbeitsweise" class="section bg-ground">
+    <div class="container">
+        <h2>Arbeitsweise</h2>
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <h3>Erst messen, dann bauen</h3>
+                <p class="text-secondary">Ob eine Schnittstelle ein Problem hat, sieht man an der Zahl und nicht an der Diskussion darüber. Deshalb beginnt jede Zusammenarbeit read-only. Mein erstes Studium war Statistik, das hilft genau hier.</p>
+            </div>
+            <div class="col-lg-4">
+                <h3>Gewachsene Systeme statt Greenfield</h3>
+                <p class="text-secondary">Fast alles, was ich gebaut habe, lief schon, als ich dazukam. Ich lese mich in fremde Codebasen ein und baue in kleinen, überprüfbaren Schritten um, während der Shop weiterverkauft.</p>
+            </div>
+            <div class="col-lg-4">
+                <h3>KI-gestützt, aber geprüft</h3>
+                <p class="text-secondary">Ich arbeite täglich mit agentischen Coding-Tools, meistens Claude Code. Bei Auth, Migrationen und allem, was Kundendaten anfasst, lese ich jede Zeile selbst.</p>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-4 pt-3 border-top">
+            <div class="col-md-4 stack-group">
+                <h5>Shop-Systeme</h5>
+                <p class="text-secondary mb-0">Shopware 5 und 6 (Plugins, Apps, Migration), Shopify (Apps, Webhooks)</p>
+            </div>
+            <div class="col-md-4 stack-group">
+                <h5>Backend und Schnittstellen</h5>
+                <p class="text-secondary mb-0">PHP, Symfony, Node.js, TypeScript, MySQL, PostgreSQL, REST, GraphQL, Webhooks</p>
+            </div>
+            <div class="col-md-4 stack-group">
+                <h5>Betrieb</h5>
+                <p class="text-secondary mb-0">Docker, CI/CD, AWS (Certified Cloud Practitioner)</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="arbeit" class="section">
+    <div class="container">
+        <h2>Referenzen</h2>
+
+        <div class="row g-4 mb-4">
             <div class="col-md-4">
                 <div class="proof">
                     <div class="figure">+25&nbsp;%</div>
@@ -154,66 +326,15 @@
             <div class="col-md-4">
                 <div class="proof">
                     <div class="figure">8 Jahre</div>
-                    <div class="label">Berufserfahrung in der Webentwicklung, Schwerpunkt E-Commerce und Buchungssysteme</div>
+                    <div class="label">Webentwicklung mit Schwerpunkt E-Commerce, Buchungssysteme und Schnittstellen</div>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="proof">
-                    <div class="figure">2 B.Sc.</div>
-                    <div class="label">Angewandte Statistik (Mongolei) und Digitale Medien (Hochschule Fulda), dazu AWS Certified Cloud Practitioner</div>
+                    <div class="figure">Shopware 5→6</div>
+                    <div class="label">Plugins, ERP- und Zahlungsanbindungen bei Genius, inklusive Versionssprung</div>
                 </div>
             </div>
-        </div>
-
-        <div class="prose">
-            <p>Ich wohne in Koblenz und arbeite seit Mai 2025 freiberuflich. Davor war ich angestellt, unter anderem als Senior-Entwickler bei pepXpress in der Touristik und bei Genius im Shopware-Umfeld. Mein erstes Studium war Statistik, mein zweites Digitale Medien. Aus dem einen kommt der Blick auf Zahlen, aus dem anderen der auf Interfaces. Beides brauche ich in dem, was ich mache.</p>
-        </div>
-    </div>
-</section>
-
-<section id="arbeitsweise" class="section bg-ground">
-    <div class="container">
-        <h2>Arbeitsweise</h2>
-        <div class="row g-5">
-            <div class="col-lg-4">
-                <h3>Gewachsene Systeme statt Greenfield</h3>
-                <p class="text-secondary">Fast alles, was ich gebaut habe, lief schon, als ich dazukam. Ich lese mich in fremde Codebasen ein, ohne dass jemand danebensitzt und sie erklärt, und baue dann in kleinen, überprüfbaren Schritten um. Alles auf einmal neu zu schreiben ist selten die günstigere Rechnung.</p>
-            </div>
-            <div class="col-lg-4">
-                <h3>Zahlen vor Meinung</h3>
-                <p class="text-secondary">Ob eine Änderung etwas gebracht hat, sieht man an der Zahl und nicht an der Diskussion darüber. Bei der Buchungsstrecke bei pepXpress war die Zahl 25 Prozent. Genau dafür ist der Statistik-Hintergrund gut, den ich sonst selten erwähne.</p>
-            </div>
-            <div class="col-lg-4">
-                <h3>KI-gestützt, aber geprüft</h3>
-                <p class="text-secondary">Ich arbeite täglich mit agentischen Coding-Tools, meistens Claude Code. Den Unterschied macht nicht der Prompt, sondern der Kontext: erst die Codebase lesen lassen, die Zusammenfassung korrigieren, dann in kleinen Schritten bauen. Bei Auth, Migrationen und allem, was Kundendaten anfasst, lese ich jede Zeile selbst.</p>
-            </div>
-        </div>
-
-        <div class="row g-4 mt-4 pt-3 border-top">
-            <div class="col-md-4 stack-group">
-                <h5>Backend</h5>
-                <p class="text-secondary mb-0">PHP, Symfony, Node.js, MySQL, PostgreSQL, REST- und GraphQL-APIs</p>
-            </div>
-            <div class="col-md-4 stack-group">
-                <h5>Frontend</h5>
-                <p class="text-secondary mb-0">TypeScript, JavaScript, React, Vue, Twig, HTML, CSS</p>
-            </div>
-            <div class="col-md-4 stack-group">
-                <h5>E-Commerce und Infrastruktur</h5>
-                <p class="text-secondary mb-0">Shopware 5 und 6, Shopify, Docker, CI/CD, AWS</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section id="arbeit" class="section">
-    <div class="container">
-        <h2>Ausgewählte Arbeit</h2>
-
-        <div class="entry">
-            <div class="meta">2019–2020 &nbsp;·&nbsp; pepXpress &nbsp;·&nbsp; Senior-Entwickler</div>
-            <h3>Buchungsstrecke für Kreuzfahrten neu gebaut</h3>
-            <p>Verfügbarkeiten und Preise kamen aus Fremdsystemen, dazu Kabinenkategorien, Kombinationsregeln und eine Preislogik, die sich täglich ändert. Im alten Checkout sind die Kunden abgesprungen. Nach dem Neubau lag die Conversion Rate 25 Prozent höher. Was mir fast mehr sagt als die Zahl: pepXpress hat mich später für ein zweites Mandat zurückgeholt.</p>
         </div>
 
         <div class="entry">
@@ -223,49 +344,45 @@
         </div>
 
         <div class="entry">
-            <div class="meta">Avirto und hochfein Interaktive &nbsp;·&nbsp; Webentwickler</div>
-            <h3>Agenturjahre</h3>
-            <p>Viele Projekte parallel, ständiger Wechsel zwischen fremden Codebasen, kurze Einarbeitung. Dort habe ich gelernt, mich schnell in ein System hineinzudenken, das mir niemand erklärt.</p>
+            <div class="meta">2026 &nbsp;·&nbsp; Eigenes Projekt &nbsp;·&nbsp; Server-seitige Event-Übertragung</div>
+            <h3>Shopify → Pinterest Conversions API</h3>
+            <p>Eine Shopify-App, die Käufe serverseitig an eine externe API meldet: Kundendaten gehasht, dedupliziert über die Bestell-ID, Wiederholung bei Fehlern, verifiziert an einer echten Bestellung. Dasselbe Muster brauchen Bestellungen auf dem Weg ins ERP. <a href="projects/checkout-signal.html">Projekt im Detail (englisch) →</a></p>
+        </div>
+
+        <div class="entry">
+            <div class="meta">2019–2020 &nbsp;·&nbsp; pepXpress &nbsp;·&nbsp; Senior-Entwickler</div>
+            <h3>Buchungsstrecke für Kreuzfahrten neu gebaut</h3>
+            <p>Verfügbarkeiten und Preise kamen aus Fremdsystemen, dazu Kabinenkategorien, Kombinationsregeln und eine Preislogik, die sich täglich ändert. Nach dem Neubau lag die Conversion Rate 25 Prozent höher. pepXpress hat mich später für ein zweites Mandat zurückgeholt.</p>
         </div>
 
         <div class="entry">
             <div class="meta">seit 05/2025 &nbsp;·&nbsp; freiberuflich</div>
             <h3>Web- und E-Commerce-Projekte auf eigene Rechnung</h3>
-            <p>Einarbeitung ohne Einarbeitungszeit, direkter Kundenkontakt, eigene Priorisierung. Und die Erfahrung, selbst zu rechnen, ob ein Feature den Aufwand wert ist. Das verändert, wie man über technische Eleganz redet.</p>
-        </div>
-
-        <div class="entry">
-            <div class="meta">2026 &nbsp;·&nbsp; Eigenes Projekt &nbsp;·&nbsp; Server-seitiges Conversion-Tracking</div>
-            <h3>Shopify → Pinterest Conversions API</h3>
-            <p>In einer Woche eine Shopify-App gebaut, die Käufe serverseitig ans Pinterest Conversions API meldet – Kundendaten serverseitig gehasht, dedupliziert über die Bestell-ID, verifiziert an einer echten Bestellung. Hintergrund: Browser-Pixel verlieren einen Teil der Käufe an Adblocker, ITP und iOS; das Conversions API meldet stattdessen direkt vom Server. <a href="projects/checkout-signal.html">Projekt im Detail (englisch) →</a></p>
+            <p>Davor Agenturjahre bei Avirto und hochfein Interaktive: viele Projekte parallel, ständiger Wechsel zwischen fremden Codebasen. Dort habe ich gelernt, mich schnell in ein System hineinzudenken, das mir niemand erklärt.</p>
         </div>
     </div>
 </section>
 
-<section id="kontakt" class="section">
+<section id="kontakt" class="section bg-ground">
     <div class="container">
         <h2>Kontakt</h2>
         <div class="prose">
-            <p>Ich suche eine Festanstellung als Softwareentwickler in Deutschland, gern dort, wo ein Produkt über Jahre gepflegt wird und nicht alle sechs Monate ein neues Projekt beginnt. Wenn das nach Ihrem Team klingt, schreiben Sie mir.</p>
+            <p>Sie wollen wissen, ob bei Ihnen Bestellungen verloren gehen, oder es steht eine Migration an? Schreiben Sie mir zwei Sätze zu Shop-System und ERP. Ich melde mich innerhalb eines Werktags mit einem Terminvorschlag für 30 Minuten.</p>
         </div>
         <div class="mt-4 d-flex flex-wrap gap-2">
-            <a href="mailto:bold.bb@gmail.com" class="btn btn-primary">
-                <i class="fas fa-envelope me-1"></i> E-Mail schreiben
-            </a>
-            <a href="https://linkedin.com/in/batbayar-bold/" target="_blank" rel="noopener" class="btn btn-outline-secondary">
-                <i class="fab fa-linkedin me-1"></i> LinkedIn
-            </a>
+            <a href="mailto:bold.bb@gmail.com?subject=Erstgespr%C3%A4ch%20Shop%E2%86%94ERP" class="btn btn-primary">Gespräch anfragen</a>
+            <a href="https://linkedin.com/in/batbayar-bold/" target="_blank" rel="noopener" class="btn btn-outline-secondary">LinkedIn</a>
         </div>
     </div>
 </section>
 
 <footer>
     <div class="container d-flex flex-wrap justify-content-between gap-2">
-        <span>&copy; 2026 Batbayar Bold</span>
-        <span>Koblenz, Deutschland</span>
+        <span>&copy; 2026 Batbayar Bold · Koblenz, Deutschland</span>
+        <span><a href="impressum.html">Impressum</a> &nbsp;·&nbsp; <a href="datenschutz.html">Datenschutz</a></span>
     </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
