@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JTL-Wawi Lieferanten- &amp; Preis-Pipeline · Batbayar Bold</title>
+    <meta name="description" content="Fallstudie: Automatisierte PHP-8.3-/Symfony-7.4-Pipeline für Lieferanten-Feeds an JTL-Wawi mit EAN-13-Prüfung, Price-Drop-Guard, Quarantäne und Delta-Export.">
+    <link rel="canonical" href="https://batbayarbold.com/projects/jtl-supplier-pipeline.html">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <meta property="og:title" content="JTL-Wawi Lieferanten- &amp; Preis-Pipeline · Batbayar Bold">
+    <meta property="og:description" content="Validierung, Price-Drop-Guard, Quarantäne und Delta-Export für JTL-Wawi (Ameise CLI &amp; REST-API) in PHP 8.3 / Symfony 7.4.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://batbayarbold.com/projects/jtl-supplier-pipeline.html">
+    <meta property="og:image" content="https://batbayarbold.com/assets/og-image.png">
+    <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Hauptnavigation">
+    <div class="container nav-inner">
+        <a class="nav-brand" href="../index.html">Batbayar Bold</a>
+        <a class="back-link" href="../index.html#arbeit">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5"/></svg>
+            Zurück zur Startseite
+        </a>
+    </div>
+</nav>
+
+<header class="hero-sub">
+    <div class="container">
+        <p class="eyebrow">Fallstudie &mdash; E-Commerce- &amp; ERP-Integration</p>
+        <h1>Lieferanten- &amp; Preis-Pipeline &rarr; JTL-Wawi</h1>
+        <p class="lead">
+            Tägliche CSV- und XML-Lieferantenlisten enthalten fast immer Ausreißer: fehlende SKUs,
+            kaputte EAN-Prüfziffern, negative Bestände oder verrutschte Kommas beim Einkaufspreis.
+            Diese Symfony-Pipeline validiert jede Zeile vorab, fängt Ausreißer in einer Quarantäne ab
+            und übergibt ausschließlich geprüfte Deltas an JTL-Wawi.
+        </p>
+        <div class="hero-status">PHP 8.3 &middot; Symfony 7.4 &middot; JTL-Ameise &amp; JTL-REST-API</div>
+
+        <div class="grid-4 mt-lg">
+            <div class="proof">
+                <div class="figure-mono">41 ms</div>
+                <div class="label">Delta-Lauf für 1.005 Zeilen (955 unverändert übersprungen)</div>
+            </div>
+            <div class="proof">
+                <div class="figure-mono">7 / 7</div>
+                <div class="label">Eingeschleuste Lieferantenfehler automatisch in Quarantäne</div>
+            </div>
+            <div class="proof">
+                <div class="figure-mono">SHA-256</div>
+                <div class="label">Datei-Idempotenz gegen versehentliche Doppel-Imports</div>
+            </div>
+            <div class="proof">
+                <div class="figure-mono">43</div>
+                <div class="label">PHPUnit-Assertions inkl. Dry-Run &amp; API-Retry-Test</div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-heading">Das Problem im Händler-Alltag</h2>
+        <div class="prose">
+            <p>
+                Viele mittelständische Händler pflegen Lieferanten-Preislisten noch manuell über die
+                JTL-Ameise oder spielen Feeds ohne Plausibilitätsprüfung ein. Ein einziger Tippfehler
+                beim Lieferanten (z. B. <code>5,41 EUR</code> statt <code>21,65 EUR</code>) landet über
+                den JTL-Connector binnen Minuten in Shopware 6 oder Shopify und produziert teure Fehlverkäufe.
+            </p>
+            <p>
+                Gleichzeitig soll ein einzelner defekter Datensatz nicht den gesamten täglichen Abgleich
+                stoppen: 99&nbsp;% der validen Artikel müssen weiterlaufen, während auffällige SKUs sauber
+                isoliert und mit klarem Grund an die Sachbearbeitung gemeldet werden.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="section bg-ground">
+    <div class="container">
+        <h2 class="section-heading">Architektur &amp; Datenfluss</h2>
+        <h3>Quarantäne statt Komplettabbruch, Delta statt Volllast</h3>
+
+        <figure class="diagram" role="img" aria-label="Pipeline-Architektur: Lieferanten-Feed (CSV/XML) wird per SHA-256 geprüft, geparst und gegen EAN-13 sowie Price-Drop-Guard validiert. Fehlerhafte Zeilen landen in der Quarantäne-CSV; valide Zeilen werden kalkuliert, gegen die Snapshot-DB auf Deltas geprüft und an JTL-Ameise CSV oder die JTL-Wawi REST-API übergeben.">
+            <svg viewBox="0 0 860 270" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <marker id="jtl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" />
+                    </marker>
+                </defs>
+
+                <rect x="14" y="42" width="164" height="92" fill="none" stroke="currentColor" stroke-width="1.4" />
+                <text x="96" y="76" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="700" fill="currentColor">CSV / XML Feed</text>
+                <text x="96" y="96" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="currentColor" fill-opacity="0.65">SHA-256 Hash</text>
+                <text x="96" y="112" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="currentColor" fill-opacity="0.65">Encoding &amp; Komma</text>
+
+                <rect x="228" y="34" width="196" height="108" fill="none" stroke="#1b3a5c" stroke-width="1.6" />
+                <text x="326" y="64" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="700" fill="#1b3a5c">RecordValidator</text>
+                <text x="326" y="84" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="currentColor" fill-opacity="0.75">EAN-8/13 Prüfziffer</text>
+                <text x="326" y="100" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="currentColor" fill-opacity="0.75">Price-Drop (-30 %)</text>
+                <text x="326" y="116" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="currentColor" fill-opacity="0.75">Price-Spike (+100 %)</text>
+
+                <rect x="474" y="34" width="166" height="108" fill="none" stroke="currentColor" stroke-width="1.4" />
+                <text x="557" y="64" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="700" fill="currentColor">Pricing &amp; Delta</text>
+                <text x="557" y="84" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="currentColor" fill-opacity="0.75">Staffel-Margen + .99</text>
+                <text x="557" y="100" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="currentColor" fill-opacity="0.75">Snapshot-Vergleich</text>
+                <text x="557" y="116" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="currentColor" fill-opacity="0.75">SQLite / PostgreSQL</text>
+
+                <rect x="690" y="34" width="156" height="108" fill="none" stroke="#b5622c" stroke-width="1.6" />
+                <text x="768" y="64" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="700" fill="#b5622c">JTL-Wawi</text>
+                <text x="768" y="86" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="currentColor" fill-opacity="0.75">Ameise CSV + CLI</text>
+                <text x="768" y="104" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="currentColor" fill-opacity="0.75">oder REST-API v1</text>
+                <text x="768" y="122" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="currentColor" fill-opacity="0.75">(--dry-run sicher)</text>
+
+                <rect x="228" y="190" width="268" height="62" fill="none" stroke="#b5622c" stroke-width="1.3" stroke-dasharray="4 4" />
+                <text x="362" y="216" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#b5622c">Quarantäne + Fehlerbericht</text>
+                <text x="362" y="236" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="currentColor" fill-opacity="0.7">CSV pro SKU + Markdown-Zusammenfassung</text>
+
+                <line x1="178" y1="88" x2="222" y2="88" stroke="currentColor" stroke-width="1.4" marker-end="url(#jtl-arrow)" />
+                <line x1="424" y1="88" x2="468" y2="88" stroke="currentColor" stroke-width="1.4" marker-end="url(#jtl-arrow)" />
+                <line x1="640" y1="88" x2="684" y2="88" stroke="currentColor" stroke-width="1.4" marker-end="url(#jtl-arrow)" />
+                <line x1="326" y1="142" x2="326" y2="184" stroke="#b5622c" stroke-width="1.4" marker-end="url(#jtl-arrow)" />
+            </svg>
+            <figcaption>Nur veränderte, valide Artikel verlassen die Pipeline Richtung JTL-Wawi. Unveränderte Artikel erzeugen keine unnötige Schreiblast im ERP oder nachgelagerten Shopware-/Shopify-Abgleich.</figcaption>
+        </figure>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-heading">Schlüsselmechanismen im Code</h2>
+
+        <div class="step">
+            <span class="step-num">1</span>
+            <div>
+                <h3>Price-Drop- &amp; Price-Spike-Guard gegen den letzten Snapshot</h3>
+                <p>Jeder Artikel wird vor dem Export gegen seinen zuletzt gespeicherten Einkaufspreis geprüft. Fällt ein Preis unerwartet stark (z. B. &gt;&nbsp;30&nbsp;%) oder springt durch ein verrutschtes Komma nach oben, wandert nur diese SKU in die Quarantäne.</p>
+                <pre><span class="c">// src/Pipeline/RecordValidator.php</span>
+$changePercent = (($purchasePriceNet - $previousSnapshot-&gt;purchasePriceNet)
+    / $previousSnapshot-&gt;purchasePriceNet) * 100.0;
+
+<mark>if ($changePercent &lt; -$profile-&gt;maxPriceDropPercent) {
+    return $this-&gt;quarantine($record, $sku, 'PRICE_DROP_GUARD', ...);
+}</mark></pre>
+            </div>
+        </div>
+
+        <div class="step">
+            <span class="step-num">2</span>
+            <div>
+                <h3>Deterministischer Content-Hash für Delta-Erkennung</h3>
+                <p>Statt alle 1.000 Artikel täglich neu in JTL-Wawi zu schreiben, vergleicht <code>DeltaDetector</code> einen SHA-256-Hash über die normalisierten Produktfelder. Im Tag-2-Benchmark werden 955 unveränderte Artikel in unter 45&nbsp;ms aussortiert.</p>
+                <pre><span class="c">// src/Pipeline/DeltaDetector.php</span>
+<mark>if ($product-&gt;contentHash() === $previous-&gt;contentHash) {
+    return new ProductDelta(DeltaAction::UNCHANGED, $product, $previous);
+}</mark></pre>
+            </div>
+        </div>
+
+        <div class="step">
+            <span class="step-num">3</span>
+            <div>
+                <h3>Zwei JTL-Zieladapter hinter einem Interface</h3>
+                <p>Mittelständische Bestandsumgebungen nutzen meist die <strong>JTL-Ameise CLI</strong> (UTF-8-BOM-CSV, Semikolon, deutsches Komma); moderne JTL-Wawi-Installationen (1.9+/1.10+) lassen sich direkt per <strong>REST-API</strong> mit <code>X-Idempotency-Key</code> und Backoff bei <code>429</code>/<code>5xx</code> anbinden.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section bg-ground">
+    <div class="container">
+        <h2 class="section-heading">Ehrliche Bilanz</h2>
+        <ul class="scorecard">
+            <li><span class="mark-good">&#10003;</span><span>Ende-zu-Ende getestet mit 1.000 Basis-Artikeln (98&nbsp;ms) und Tag-2-Delta-Feed (41&nbsp;ms, 43 Deltas exportiert, 955 übersprungen, 7 Fehler abgefangen).</span></li>
+            <li><span class="mark-good">&#10003;</span><span><code>--dry-run</code> verändert nachweislich keine Snapshots und erzeugt dennoch vollständige Vorschau-Dateien und Quarantäne-Reports.</span></li>
+            <li><span class="mark-good">&#10003;</span><span>Läuft lokal ohne Setup auf SQLite und ist per <code>compose.yaml</code> direkt auf PostgreSQL 16 ausgelegt.</span></li>
+            <li><span class="mark-open">&#9651;</span><span>Aktuell CLI-basiert; als nächster Ausbauschritt ist eine schlanke Web-Oberfläche zur Freigabe einzelner Quarantäne-SKUs durch Sachbearbeiter vorgesehen.</span></li>
+        </ul>
+
+        <div class="hero-actions mt-md">
+            <a href="../index.html#kontakt" class="btn btn-primary">Ähnliche Schnittstelle besprechen</a>
+            <a href="../index.html#arbeit" class="btn btn-outline">Weitere Projekte ansehen</a>
+        </div>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="container">
+        <p class="stack-line">
+            <span>PHP 8.3</span><span>Symfony 7.4</span><span>Doctrine DBAL</span>
+            <span>JTL-Wawi / Ameise CLI</span><span>Docker</span><span>PHPUnit</span>
+        </p>
+        <div class="footer-inner">
+            <a class="back-link" href="../index.html#arbeit">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5"/></svg>
+                Zurück zur Startseite
+            </a>
+            <div class="footer-links">
+                <a href="../impressum.html">Impressum</a>
+                <a href="../datenschutz.html">Datenschutz</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
