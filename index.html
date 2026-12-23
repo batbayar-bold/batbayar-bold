@@ -3,133 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Batbayar Bold – Softwareentwickler, E-Commerce und Web-Systeme</title>
-    <meta name="description" content="Softwareentwickler aus Koblenz mit acht Jahren Erfahrung. E-Commerce und Buchungssysteme, PHP/Symfony, TypeScript, React und Vue.">
-    <meta property="og:title" content="Batbayar Bold – Softwareentwickler">
-    <meta property="og:description" content="Acht Jahre E-Commerce und Buchungssysteme. Die Buchungsstrecke, die ich bei pepXpress neu gebaut habe, machte danach 25 % mehr Conversion.">
+    <title>Batbayar Bold – Freiberuflicher Senior Softwareentwickler für E-Commerce &amp; Web-Systeme</title>
+    <meta name="description" content="Freiberuflicher Senior Softwareentwickler aus Koblenz mit 8 Jahren Erfahrung: E-Commerce- &amp; ERP-Schnittstellen (Shopware, Shopify, JTL-Wawi), Buchungssysteme (IBE), PHP/Symfony und React/TypeScript.">
+    <link rel="canonical" href="https://batbayarbold.com/">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <meta property="og:title" content="Batbayar Bold – E-Commerce, Buchungssysteme &amp; Systemintegration">
+    <meta property="og:description" content="Acht Jahre Erfahrung in gewachsenen E-Commerce- und Buchungssystemen. +25 % Conversion bei pepXpress, Shopware 5/6, Shopify, JTL-Wawi, PHP/Symfony &amp; React/TypeScript.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://batbayarbold.com/">
-
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --ink: #1c2126;
-            --muted: #5f6a75;
-            --line: #dfe4e9;
-            --ground: #f5f7f9;
-            --accent: #b5622c;
-            --deep: #1b3a5c;
-        }
-        body {
-            font-family: 'IBM Plex Sans', system-ui, sans-serif;
-            line-height: 1.65;
-            color: var(--ink);
-            font-size: 1.02rem;
-        }
-        .navbar { border-bottom: 1px solid var(--line); background: #fff !important; }
-        .navbar-brand { font-weight: 600; letter-spacing: -0.01em; }
-        .nav-link { font-size: 0.94rem; color: var(--muted) !important; }
-        .nav-link:hover { color: var(--accent) !important; }
-
-        .hero { padding: 5.5rem 0 4rem; border-bottom: 1px solid var(--line); }
-        .hero h1 {
-            font-size: clamp(2.1rem, 5vw, 3.1rem);
-            font-weight: 600;
-            letter-spacing: -0.025em;
-            margin-bottom: 1.25rem;
-            color: var(--deep);
-        }
-        .hero .lead {
-            font-size: clamp(1.1rem, 2.4vw, 1.35rem);
-            color: var(--ink);
-            max-width: 46ch;
-            line-height: 1.5;
-        }
-        .status {
-            display: inline-block;
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.82rem;
-            color: var(--accent);
-            border: 1px solid var(--accent);
-            border-radius: 2px;
-            padding: 0.3rem 0.7rem;
-            margin-top: 1.75rem;
-        }
-
-        .section { padding: 4.25rem 0; }
-        .section + .section { border-top: 1px solid var(--line); }
-        .bg-ground { background: var(--ground); }
-        h2 {
-            font-size: 0.82rem;
-            font-family: 'IBM Plex Mono', monospace;
-            text-transform: uppercase;
-            letter-spacing: 0.13em;
-            color: var(--accent);
-            margin-bottom: 1.75rem;
-        }
-        h3 { font-size: 1.12rem; font-weight: 600; margin-bottom: 0.4rem; }
-        p { max-width: 68ch; }
-        .prose p + p { margin-top: 0.9rem; }
-
-        .proof { border-left: 2px solid var(--accent); padding-left: 1.1rem; }
-        .proof .figure {
-            font-size: 2.15rem;
-            font-weight: 600;
-            color: var(--deep);
-            letter-spacing: -0.02em;
-            line-height: 1.1;
-        }
-        .proof .label { color: var(--muted); font-size: 0.93rem; margin-top: 0.3rem; }
-
-        .stack-group h5 {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--muted);
-            margin-bottom: 0.5rem;
-        }
-        .stack-group p { font-size: 0.97rem; }
-
-        .entry { padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
-        .entry:last-child { border-bottom: none; }
-        .entry .meta {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--muted);
-            margin-bottom: 0.35rem;
-        }
-        .entry p { margin-bottom: 0; color: #2f3841; }
-
-        a { color: var(--deep); text-decoration-color: var(--line); text-underline-offset: 3px; }
-        a:hover { color: var(--accent); }
-        .btn-primary { background: var(--deep); border-color: var(--deep); }
-        .btn-primary:hover { background: #16304c; border-color: #16304c; }
-        .btn-outline-secondary { color: var(--deep); border-color: var(--line); }
-        .btn-outline-secondary:hover { background: var(--deep); border-color: var(--deep); }
-
-        footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); font-size: 0.88rem; }
-    </style>
+    <meta property="og:image" content="https://batbayarbold.com/assets/og-image.png">
+    <meta property="og:locale" content="de_DE">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg sticky-top">
-    <div class="container">
-        <a class="navbar-brand" href="#">Batbayar Bold</a>
-        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Navigation umschalten">
-            <span class="navbar-toggler-icon"></span>
+<nav class="site-nav" aria-label="Hauptnavigation">
+    <div class="container nav-inner">
+        <a class="nav-brand" href="#">Batbayar Bold</a>
+        <button
+            class="nav-toggle"
+            type="button"
+            id="nav-toggle-btn"
+            aria-controls="primary-nav"
+            aria-expanded="false"
+            aria-label="Navigation öffnen"
+        >
+            <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="20" y2="7"/>
+                <line x1="4" y1="12" x2="20" y2="12"/>
+                <line x1="4" y1="17" x2="20" y2="17"/>
+            </svg>
         </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="#arbeitsweise">Arbeitsweise</a></li>
-                <li class="nav-item"><a class="nav-link" href="#arbeit">Arbeit</a></li>
-                <li class="nav-item"><a class="nav-link" href="#kontakt">Kontakt</a></li>
-            </ul>
-        </div>
+        <ul class="nav-links" id="primary-nav">
+            <li><a href="#leistungen">Leistungen</a></li>
+            <li><a href="#arbeitsweise">Arbeitsweise</a></li>
+            <li><a href="#arbeit">Arbeit</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
     </div>
 </nav>
 
@@ -137,135 +48,309 @@
     <div class="container">
         <h1>Batbayar Bold</h1>
         <p class="lead">Ich baue und modernisiere Web-Systeme, mit denen Menschen Geld ausgeben. Seit acht Jahren, meistens in gewachsenem Code.</p>
-        <span class="status">Suche aktuell eine Festanstellung in Deutschland</span>
+        <div class="hero-status">Verfügbar für freiberufliche Projekte &middot; E-Commerce, Buchungssysteme &amp; Integration (Remote / DACH)</div>
+        <div class="hero-actions">
+            <a href="#kontakt" class="btn btn-primary">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5"/><path d="M3.5 5.5l6.5 5 6.5-5"/></svg>
+                30 Min. Technik-Check anfragen
+            </a>
+            <a href="#arbeit" class="btn btn-outline">Ausgewählte Arbeit</a>
+        </div>
     </div>
 </header>
 
 <section class="section">
     <div class="container">
-        <h2>Kurz</h2>
-        <div class="row g-4 mb-5">
-            <div class="col-md-4">
-                <div class="proof">
-                    <div class="figure">+25&nbsp;%</div>
-                    <div class="label">Conversion nach dem Neubau der Kreuzfahrt-Buchungsstrecke bei pepXpress</div>
-                </div>
+        <h2 class="section-heading">Kurz</h2>
+        <div class="grid-3 mb-lg">
+            <div class="proof">
+                <div class="figure">+25&nbsp;%</div>
+                <div class="label">Conversion nach dem Neubau der Kreuzfahrt-Buchungsstrecke bei pepXpress</div>
             </div>
-            <div class="col-md-4">
-                <div class="proof">
-                    <div class="figure">8 Jahre</div>
-                    <div class="label">Berufserfahrung in der Webentwicklung, Schwerpunkt E-Commerce und Buchungssysteme</div>
-                </div>
+            <div class="proof">
+                <div class="figure">8 Jahre</div>
+                <div class="label">Berufserfahrung in E-Commerce, Buchungssystemen (IBE) und Schnittstellen</div>
             </div>
-            <div class="col-md-4">
-                <div class="proof">
-                    <div class="figure">2 B.Sc.</div>
-                    <div class="label">Angewandte Statistik (Mongolei) und Digitale Medien (Hochschule Fulda), dazu AWS Certified Cloud Practitioner</div>
-                </div>
+            <div class="proof">
+                <div class="figure">2 B.Sc.</div>
+                <div class="label">Angewandte Statistik (Mongolei) und Digitale Medien (Hochschule Fulda), dazu AWS Certified Cloud Practitioner</div>
             </div>
         </div>
 
         <div class="prose">
-            <p>Ich wohne in Koblenz und arbeite seit Mai 2025 freiberuflich. Davor war ich angestellt, unter anderem als Senior-Entwickler bei pepXpress in der Touristik und bei Genius im Shopware-Umfeld. Mein erstes Studium war Statistik, mein zweites Digitale Medien. Aus dem einen kommt der Blick auf Zahlen, aus dem anderen der auf Interfaces. Beides brauche ich in dem, was ich mache.</p>
+            <p>Ich wohne in Koblenz und arbeite seit Mai 2025 freiberuflich für mittelständische Händler, Touristik-Anbieter und Agenturen. Davor war ich als Senior Software Engineer unter anderem in zwei Mandaten bei pepXpress (Buchungssysteme / IBE) und bei Genius im Shopware- und ERP-Umfeld tätig. Mein erstes Studium war Statistik, mein zweites Digitale Medien – aus dem einen kommt der Blick auf Zahlen, aus dem anderen der auf Interfaces. Beides brauche ich in jedem Projekt.</p>
         </div>
     </div>
 </section>
 
-<section id="arbeitsweise" class="section bg-ground">
+<section id="leistungen" class="section bg-ground">
     <div class="container">
-        <h2>Arbeitsweise</h2>
-        <div class="row g-5">
-            <div class="col-lg-4">
+        <h2 class="section-heading">Einstieg &amp; Leistungen</h2>
+        <div class="grid-3">
+            <article class="service-card">
+                <div>
+                    <div class="service-tag">01 &middot; Audit</div>
+                    <h3>System- &amp; Integrations-Check</h3>
+                    <p>Bestandsaufnahme von gewachsenem Code, Checkout-Abbrüchen oder instabilen Shop-/ERP-Schnittstellen. Sie erhalten einen priorisierten Maßnahmenplan mit konkreten Risiken statt abstrakter Folien.</p>
+                </div>
+                <div class="service-meta">Typisch: 3–5 Tage &middot; Festpreis</div>
+            </article>
+
+            <article class="service-card">
+                <div>
+                    <div class="service-tag">02 &middot; Integration</div>
+                    <h3>E-Commerce &amp; Schnittstellen</h3>
+                    <p>Robuste Anbindungen zwischen Shopware 5/6, Shopify, JTL-Wawi, ERP-/Payment-Systemen und serverseitigem Conversion-Tracking (CAPI) – inklusive Fehler-Quarantäne, Idempotenz und Monitoring.</p>
+                </div>
+                <div class="service-meta">Typisch: 1–4 Wochen &middot; Projekt / Sprint</div>
+            </article>
+
+            <article class="service-card">
+                <div>
+                    <div class="service-tag">03 &middot; Hands-on</div>
+                    <h3>Modernisierung im Betrieb</h3>
+                    <p>Schrittweiser Umbau von Buchungsstrecken (IBE), B2B-Portalen und Legacy-Systemen ohne Umsatzausfall – eigenständig umgesetzt oder nahtlos integriert in Ihr bestehendes Produkt- oder Agenturteam.</p>
+                </div>
+                <div class="service-meta">Laufend &middot; Tagessatz (Remote / Hybrid)</div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section id="arbeitsweise" class="section">
+    <div class="container">
+        <h2 class="section-heading">Arbeitsweise</h2>
+        <div class="grid-3">
+            <div>
                 <h3>Gewachsene Systeme statt Greenfield</h3>
-                <p class="text-secondary">Fast alles, was ich gebaut habe, lief schon, als ich dazukam. Ich lese mich in fremde Codebasen ein, ohne dass jemand danebensitzt und sie erklärt, und baue dann in kleinen, überprüfbaren Schritten um. Alles auf einmal neu zu schreiben ist selten die günstigere Rechnung.</p>
+                <p>Fast alles, was ich gebaut habe, lief schon, als ich dazukam. Ich lese mich in fremde Codebasen ein, ohne dass jemand danebensitzt und sie erklärt, und baue dann in kleinen, überprüfbaren Schritten um. Alles auf einmal neu zu schreiben ist selten die günstigere Rechnung.</p>
             </div>
-            <div class="col-lg-4">
+            <div>
                 <h3>Zahlen vor Meinung</h3>
-                <p class="text-secondary">Ob eine Änderung etwas gebracht hat, sieht man an der Zahl und nicht an der Diskussion darüber. Bei der Buchungsstrecke bei pepXpress war die Zahl 25 Prozent. Genau dafür ist der Statistik-Hintergrund gut, den ich sonst selten erwähne.</p>
+                <p>Ob eine Änderung etwas gebracht hat, sieht man an der Zahl und nicht an der Diskussion darüber. Bei der Buchungsstrecke bei pepXpress war die Zahl 25 Prozent. Genau dort zahlt sich mein Statistik-Studium täglich aus.</p>
             </div>
-            <div class="col-lg-4">
+            <div>
                 <h3>KI-gestützt, aber geprüft</h3>
-                <p class="text-secondary">Ich arbeite täglich mit agentischen Coding-Tools, meistens Claude Code. Den Unterschied macht nicht der Prompt, sondern der Kontext: erst die Codebase lesen lassen, die Zusammenfassung korrigieren, dann in kleinen Schritten bauen. Bei Auth, Migrationen und allem, was Kundendaten anfasst, lese ich jede Zeile selbst.</p>
+                <p>Ich arbeite täglich mit agentischen Coding-Tools, meistens Claude Code. Den Unterschied macht nicht der Prompt, sondern der Kontext: erst die Codebase lesen lassen, die Zusammenfassung korrigieren, dann in kleinen Schritten bauen. Bei Auth, Migrationen und allem, was Kundendaten anfasst, lese ich jede Zeile selbst.</p>
             </div>
         </div>
 
-        <div class="row g-4 mt-4 pt-3 border-top">
-            <div class="col-md-4 stack-group">
-                <h5>Backend</h5>
-                <p class="text-secondary mb-0">PHP, Symfony, Node.js, MySQL, PostgreSQL, REST- und GraphQL-APIs</p>
+        <div class="grid-3 stack-divider">
+            <div class="stack-group">
+                <h4>Backend &amp; Daten</h4>
+                <p>PHP, Symfony, Laravel, Node.js, Python, MySQL, PostgreSQL, REST- und GraphQL-APIs</p>
             </div>
-            <div class="col-md-4 stack-group">
-                <h5>Frontend</h5>
-                <p class="text-secondary mb-0">TypeScript, JavaScript, React, Vue, Twig, HTML, CSS</p>
+            <div class="stack-group">
+                <h4>Frontend</h4>
+                <p>TypeScript, JavaScript, React, Vue, Twig, HTML, CSS</p>
             </div>
-            <div class="col-md-4 stack-group">
-                <h5>E-Commerce und Infrastruktur</h5>
-                <p class="text-secondary mb-0">Shopware 5 und 6, Shopify, Docker, CI/CD, AWS</p>
+            <div class="stack-group">
+                <h4>E-Commerce, Integration &amp; KI</h4>
+                <p>Shopware 5 und 6, Shopify, JTL-Wawi &amp; ERP-Schnittstellen, Docker, CI/CD, AWS, KI-/ML-Grundlagen &amp; agentische Workflows</p>
             </div>
         </div>
     </div>
 </section>
 
-<section id="arbeit" class="section">
+<section id="arbeit" class="section bg-ground">
     <div class="container">
-        <h2>Ausgewählte Arbeit</h2>
+        <h2 class="section-heading">Ausgewählte Arbeit</h2>
 
-        <div class="entry">
-            <div class="meta">2019–2020 &nbsp;·&nbsp; pepXpress &nbsp;·&nbsp; Senior-Entwickler</div>
-            <h3>Buchungsstrecke für Kreuzfahrten neu gebaut</h3>
-            <p>Verfügbarkeiten und Preise kamen aus Fremdsystemen, dazu Kabinenkategorien, Kombinationsregeln und eine Preislogik, die sich täglich ändert. Im alten Checkout sind die Kunden abgesprungen. Nach dem Neubau lag die Conversion Rate 25 Prozent höher. Was mir fast mehr sagt als die Zahl: pepXpress hat mich später für ein zweites Mandat zurückgeholt.</p>
-        </div>
+        <article class="entry">
+            <div class="meta">2019–2020 &amp; 2023–2025 &nbsp;&middot;&nbsp; pepXpress &nbsp;&middot;&nbsp; Senior Software Engineer</div>
+            <h3>Kreuzfahrt-Checkout (+25&nbsp;% Conversion) &amp; Relaunch der IBE v2</h3>
+            <p>Zwei Mandate über mehrere Jahre im Touristik-Kernsystem: erst der vollständige Neubau der Kreuzfahrt-Buchungsstrecke, später die Rückkehr als Senior Software Engineer für den kompletten Relaunch der Internet Booking Engine (IBE v2) mit moderner Frontend-Architektur und sauberer API-Anbindung.</p>
 
-        <div class="entry">
-            <div class="meta">Genius GmbH &nbsp;·&nbsp; Entwickler</div>
+            <div class="case-grid">
+                <div>
+                    <strong>Ausgangslage</strong>
+                    <span>Verfügbarkeiten, Kabinenkategorien, Kombinationsregeln und tagesaktuelle Preise kamen aus mehreren Fremdsystemen; im alten Checkout brachen zu viele Kunden ab.</span>
+                </div>
+                <div>
+                    <strong>Maßnahme</strong>
+                    <span>Klare Trennung von Buchungslogik und Oberfläche: schrittweiser Neubau der Buchungsstrecke, später Ablösung durch IBE v2 (React/TypeScript-Frontend auf Laravel-API-Basis).</span>
+                </div>
+                <div>
+                    <strong>Ergebnis</strong>
+                    <span>+25&nbsp;% höhere Conversion Rate nach dem Checkout-Neubau – und die spätere Rückholung für das zweite, umfassendere IBE-v2-Mandat (2023–2025).</span>
+                </div>
+            </div>
+
+            <figure class="diagram" role="img" aria-label="Vereinfachte Architektur der pepXpress Buchungsstrecke: Externe Touristik- und Reederei-Systeme liefern Verfügbarkeiten und Preise an die Laravel-API-Schicht, die Daten normalisiert und validiert an das React/TypeScript-Buchungsfrontend ausliefert.">
+                <svg viewBox="0 0 860 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <marker id="ibe-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                            <path d="M0,0 L10,5 L0,10 z" fill="currentColor" />
+                        </marker>
+                    </defs>
+
+                    <rect x="16" y="42" width="210" height="106" fill="none" stroke="currentColor" stroke-width="1.4" />
+                    <text x="121" y="76" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13.5" font-weight="700" fill="currentColor">Fremdsysteme</text>
+                    <text x="121" y="98" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="currentColor" fill-opacity="0.65">Reedereien &amp; Veranstalter</text>
+                    <text x="121" y="116" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="currentColor" fill-opacity="0.65">Live-Preise &amp; Kabinen</text>
+
+                    <rect x="322" y="28" width="218" height="134" fill="none" stroke="#1b3a5c" stroke-width="1.6" />
+                    <text x="431" y="60" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13.5" font-weight="700" fill="#1b3a5c">API- &amp; Regel-Schicht</text>
+                    <text x="431" y="78" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="currentColor" fill-opacity="0.6">Laravel API / PHP</text>
+                    <line x1="342" y1="92" x2="520" y2="92" stroke="currentColor" stroke-opacity="0.2" />
+                    <text x="431" y="112" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="currentColor" fill-opacity="0.8">Preis- &amp; Kombinationslogik</text>
+                    <text x="431" y="130" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="currentColor" fill-opacity="0.8">Validierung &amp; Normalisierung</text>
+                    <text x="431" y="148" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="currentColor" fill-opacity="0.8">Buchungs-Übergabe</text>
+
+                    <rect x="636" y="42" width="208" height="106" fill="none" stroke="#b5622c" stroke-width="1.6" />
+                    <text x="740" y="76" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13.5" font-weight="700" fill="#b5622c">IBE v2 Checkout</text>
+                    <text x="740" y="98" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="currentColor" fill-opacity="0.7">React &amp; TypeScript</text>
+                    <text x="740" y="116" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="currentColor" fill-opacity="0.7">+25 % Conversion Rate</text>
+
+                    <line x1="226" y1="95" x2="316" y2="95" stroke="currentColor" stroke-width="1.4" marker-end="url(#ibe-arrow)" />
+                    <text x="271" y="82" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="currentColor">Feeds / APIs</text>
+
+                    <line x1="540" y1="95" x2="630" y2="95" stroke="currentColor" stroke-width="1.4" marker-end="url(#ibe-arrow)" />
+                    <text x="585" y="82" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="currentColor">JSON API</text>
+                </svg>
+                <figcaption>Schematischer Überblick (NDA-konform): Heterogene Touristik-Datenquellen werden in einer stabilen API-Schicht normalisiert, bevor sie das React/TypeScript-Buchungsfrontend erreichen.</figcaption>
+            </figure>
+
+            <div class="tags">
+                <span class="tag">React</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Laravel API</span>
+                <span class="tag">PHP</span>
+                <span class="tag">IBE / Buchungsstrecken</span>
+                <span class="tag">Conversion-Optimierung</span>
+            </div>
+        </article>
+
+        <article class="entry">
+            <div class="meta">2026 &nbsp;&middot;&nbsp; Eigenes Projekt &nbsp;&middot;&nbsp; Server-seitiges Conversion-Tracking</div>
+            <h3>Shopify &rarr; Pinterest Conversions API (Checkout Signal)</h3>
+            <p>In einer Woche eine Shopify-App gebaut, die Käufe serverseitig ans Pinterest Conversions API meldet – Kundendaten serverseitig per SHA-256 gehasht, dedupliziert über die Bestell-ID, verifiziert an einer echten Bestellung. Browser-Pixel verlieren einen Teil der Käufe an Adblocker, ITP und iOS; die Server-Pipeline liefert das Signal stabil aus.</p>
+            <div class="entry-links">
+                <a href="projects/checkout-signal.html">Fallstudie ansehen (DE / EN) &rarr;</a>
+                <a href="https://github.com/batbayar-bold/capi-forwarder" target="_blank" rel="noopener">GitHub-Repository &rarr;</a>
+            </div>
+            <div class="tags">
+                <span class="tag">TypeScript</span>
+                <span class="tag">React Router 7</span>
+                <span class="tag">Shopify Web Pixels API</span>
+                <span class="tag">Pinterest CAPI v5</span>
+                <span class="tag">Vitest (27 Tests)</span>
+            </div>
+        </article>
+
+        <article class="entry">
+            <div class="meta">2026 &nbsp;&middot;&nbsp; Eigenes Projekt &nbsp;&middot;&nbsp; E-Commerce- &amp; ERP-Systemintegration</div>
+            <h3>Automatisierte Lieferanten- &amp; Preis-Pipeline &rarr; JTL-Wawi</h3>
+            <p>Produktionsnahe PHP-/Symfony-Integrations-Pipeline für tägliche Lieferanten-Feeds (CSV/XML): prüft EAN-13-Prüfziffern und deutsche Zahlenformate, fängt gefährliche Preisfehler über einen Price-Drop- und Price-Spike-Guard automatisch in einer Quarantäne ab, kalkuliert Staffel-Margen und exportiert per Delta-Erkennung nur echte Änderungen an JTL-Ameise CLI oder die JTL-Wawi REST-API.</p>
+            <div class="entry-links">
+                <a href="projects/jtl-supplier-pipeline.html">Architektur &amp; Kennzahlen (DE) &rarr;</a>
+            </div>
+            <div class="tags">
+                <span class="tag">PHP 8.3</span>
+                <span class="tag">Symfony 7.4</span>
+                <span class="tag">JTL-Wawi / Ameise</span>
+                <span class="tag">Doctrine DBAL</span>
+                <span class="tag">Docker</span>
+                <span class="tag">PHPUnit</span>
+            </div>
+        </article>
+
+        <article class="entry">
+            <div class="meta">seit 05/2025 &nbsp;&middot;&nbsp; Freiberuflich &nbsp;&middot;&nbsp; Koblenz / Remote</div>
+            <h3>Web-, Buchungs- und E-Commerce-Projekte auf eigene Rechnung</h3>
+            <p>Einarbeitung ohne Einarbeitungszeit, direkter Kundenkontakt, eigene Priorisierung. Und die Erfahrung, selbst zu rechnen, ob ein Feature den Aufwand wert ist – genau das hilft mittelständischen Teams bei klaren technischen Entscheidungen.</p>
+            <div class="tags">
+                <span class="tag">Shopware 6</span>
+                <span class="tag">Shopify</span>
+                <span class="tag">JTL-Wawi</span>
+                <span class="tag">PHP / Symfony</span>
+                <span class="tag">React / TypeScript</span>
+            </div>
+        </article>
+
+        <article class="entry">
+            <div class="meta">2021–2022 &nbsp;&middot;&nbsp; Genius GmbH &nbsp;&middot;&nbsp; Softwareentwickler</div>
             <h3>Shopware 5 und 6, Plugins und Schnittstellen</h3>
             <p>Eigene Plugins, Anbindungen an ERP- und Zahlungssysteme, Shops mit echtem Umsatz dahinter. Der Sprung von Shopware 5 auf 6 ist kein Update, sondern ein Bruch. Wer ihn einmal durchgezogen hat, versteht, warum man Systeme in Etappen ablöst und nicht an einem Wochenende.</p>
-        </div>
+            <div class="tags">
+                <span class="tag">Shopware 5 &amp; 6</span>
+                <span class="tag">PHP</span>
+                <span class="tag">Symfony</span>
+                <span class="tag">ERP &amp; Payment APIs</span>
+                <span class="tag">MySQL</span>
+            </div>
+        </article>
 
-        <div class="entry">
-            <div class="meta">Avirto und hochfein Interaktive &nbsp;·&nbsp; Webentwickler</div>
+        <article class="entry">
+            <div class="meta">2017–2019 &nbsp;&middot;&nbsp; Avirto und hochfein Interaktive &nbsp;&middot;&nbsp; Webentwickler</div>
             <h3>Agenturjahre</h3>
-            <p>Viele Projekte parallel, ständiger Wechsel zwischen fremden Codebasen, kurze Einarbeitung. Dort habe ich gelernt, mich schnell in ein System hineinzudenken, das mir niemand erklärt.</p>
-        </div>
-
-        <div class="entry">
-            <div class="meta">seit 05/2025 &nbsp;·&nbsp; freiberuflich</div>
-            <h3>Web- und E-Commerce-Projekte auf eigene Rechnung</h3>
-            <p>Einarbeitung ohne Einarbeitungszeit, direkter Kundenkontakt, eigene Priorisierung. Und die Erfahrung, selbst zu rechnen, ob ein Feature den Aufwand wert ist. Das verändert, wie man über technische Eleganz redet.</p>
-        </div>
-
-        <div class="entry">
-            <div class="meta">2026 &nbsp;·&nbsp; Eigenes Projekt &nbsp;·&nbsp; Server-seitiges Conversion-Tracking</div>
-            <h3>Shopify → Pinterest Conversions API</h3>
-            <p>In einer Woche eine Shopify-App gebaut, die Käufe serverseitig ans Pinterest Conversions API meldet – Kundendaten serverseitig gehasht, dedupliziert über die Bestell-ID, verifiziert an einer echten Bestellung. Hintergrund: Browser-Pixel verlieren einen Teil der Käufe an Adblocker, ITP und iOS; das Conversions API meldet stattdessen direkt vom Server. <a href="projects/checkout-signal.html">Projekt im Detail (englisch) →</a></p>
-        </div>
+            <p>Viele Projekte parallel, ständiger Wechsel zwischen fremden Codebasen, kurze Einarbeitung. Dort habe ich gelernt, mich schnell in ein System hineinzudenken, das mir niemand erklärt – und realistisch zu schätzen, was im Bestand machbar ist.</p>
+            <div class="tags">
+                <span class="tag">PHP</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Vue</span>
+                <span class="tag">Twig</span>
+                <span class="tag">Agenturprojekte</span>
+            </div>
+        </article>
     </div>
 </section>
 
 <section id="kontakt" class="section">
     <div class="container">
-        <h2>Kontakt</h2>
+        <h2 class="section-heading">Kontakt</h2>
         <div class="prose">
-            <p>Ich suche eine Festanstellung als Softwareentwickler in Deutschland, gern dort, wo ein Produkt über Jahre gepflegt wird und nicht alle sechs Monate ein neues Projekt beginnt. Wenn das nach Ihrem Team klingt, schreiben Sie mir.</p>
+            <p>Sie planen eine E-Commerce- oder ERP-Integration (Shopware, Shopify, JTL-Wawi), möchten eine gewachsene Buchungsstrecke modernisieren oder brauchen einen Senior-Entwickler, der ohne lange Einarbeitung im Bestand liefert?</p>
+            <p>Schreiben Sie mir kurz das Problem oder die Systemlandschaft – in einem <strong>30-minütigen, unverbindlichen Technik-Check</strong> klären wir direkt, ob und wie ich sinnvoll unterstützen kann.</p>
         </div>
-        <div class="mt-4 d-flex flex-wrap gap-2">
-            <a href="mailto:bold.bb@gmail.com" class="btn btn-primary">
-                <i class="fas fa-envelope me-1"></i> E-Mail schreiben
+        <div class="hero-actions">
+            <a href="mailto:bold.bb@gmail.com?subject=Anfrage%20Technik-Check%20%E2%80%93%20batbayarbold.com" class="btn btn-primary">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5"/><path d="M3.5 5.5l6.5 5 6.5-5"/></svg>
+                E-Mail schreiben
             </a>
-            <a href="https://linkedin.com/in/batbayar-bold/" target="_blank" rel="noopener" class="btn btn-outline-secondary">
-                <i class="fab fa-linkedin me-1"></i> LinkedIn
+            <a href="https://linkedin.com/in/batbayar-bold/" target="_blank" rel="noopener" class="btn btn-outline">
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4.8 3.2a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM3.3 8h3v8.8h-3V8zm4.8 0h2.9v1.2h.04c.4-.76 1.38-1.56 2.85-1.56 3.05 0 3.61 2 3.61 4.6v4.56h-3v-4.05c0-.96-.02-2.2-1.34-2.2-1.35 0-1.56 1.05-1.56 2.13v4.12h-3V8z"/></svg>
+                LinkedIn
+            </a>
+            <a href="https://github.com/batbayar-bold" target="_blank" rel="noopener" class="btn btn-outline">
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.35c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 10 2z"/></svg>
+                GitHub
             </a>
         </div>
     </div>
 </section>
 
-<footer>
-    <div class="container d-flex flex-wrap justify-content-between gap-2">
-        <span>&copy; 2026 Batbayar Bold</span>
-        <span>Koblenz, Deutschland</span>
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <span>&copy; 2026 Batbayar Bold &middot; Koblenz, Deutschland</span>
+        <div class="footer-links">
+            <a href="https://github.com/batbayar-bold" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://linkedin.com/in/batbayar-bold/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html">Datenschutz</a>
+        </div>
     </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+<script>
+(function () {
+    var btn = document.getElementById('nav-toggle-btn');
+    var nav = document.getElementById('primary-nav');
+    if (!btn || !nav) return;
+
+    btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Navigation schließen' : 'Navigation öffnen');
+    });
+
+    nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+            nav.classList.remove('is-open');
+            btn.setAttribute('aria-expanded', 'false');
+        });
+    });
+})();
+</script>
 </body>
 </html>
